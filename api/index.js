@@ -1,5 +1,5 @@
 const express = require('express');
-const cors = require('cors');
+// const cors = require('cors');
 const path = require('path');
 const mongoose = require('mongoose');
 require('dotenv').config();
@@ -7,7 +7,7 @@ require('dotenv').config();
 const { Schema } = mongoose;
 
 const app = express();
-app.use(cors());
+// app.use(cors());
 app.use(express.json());
 
 // MongoDB connection
@@ -42,7 +42,7 @@ const studentListSchema = new Schema(
 const StudentList = mongoose.model('StudentList', studentListSchema);
 
 // API routes
-app.get('/api/students', async (req, res) => {
+app.get('/students', async (req, res) => {
   try {
     const students = await StudentList.find().sort({ createdAt: -1 });
     res.json(students);
@@ -51,7 +51,7 @@ app.get('/api/students', async (req, res) => {
   }
 });
 
-app.post('/api/students', async (req, res) => {
+app.post('/students', async (req, res) => {
   try {
     const { fullName, email, whatsAppNumber, dayType, summary } = req.body;
     const student = await StudentList.create({ fullName, email, whatsAppNumber, dayType, summary });
@@ -65,7 +65,7 @@ app.post('/api/students', async (req, res) => {
 });
 
 // Example API route
-app.get('/api/hello', (req, res) => {
+app.get('/', (req, res) => {
   res.json({ message: 'Hello from Node backend!' });
 });
 
