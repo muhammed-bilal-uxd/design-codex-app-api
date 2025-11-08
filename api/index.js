@@ -70,11 +70,17 @@ app.get('/', (req, res) => {
 });
 
 // Serve React build (for production)
-app.use(express.static(path.join(__dirname, '../build')));
+// app.use(express.static(path.join(__dirname, '../build')));
 
 // app.get('/*', (req, res) => {
 //   res.sendFile(path.join(__dirname, '../dist', 'index.html'));
 // });
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
+// Export app for Netlify Functions
+module.exports = app;
+
+// Start server only if running locally (not in Netlify Functions)
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
+}

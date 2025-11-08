@@ -12,14 +12,18 @@
     "mongodb": "^7.0.0",
     "path": "^0.12.7",
     "dotenv": "^16.4.5",
-    "mongoose": "^8.7.0"
+    "mongoose": "^8.7.0",
+    "serverless-http": "^3.2.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.10"
+    "nodemon": "^3.1.10",
+    "netlify-cli": "^17.0.0"
   },
   "scripts": {
     "start": "node api/index.js",
     "dev": "nodemon api/index.js",
-    "deploy": "vercel deploy --prod"
+    "build": "echo 'No build step required'",
+    "deploy": "netlify deploy --prod",
+    "deploy:draft": "netlify deploy"
   }
 }
